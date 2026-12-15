@@ -6,53 +6,144 @@
 <title>Progasi Super Max 300 Pro — база знаний</title>
 <style>
   :root{
-    --bg:#141416; --card:#1f1f22; --card2:#26262a; --red:#e53935; --red2:#b71c1c;
-    --text:#e8e6e3; --mut:#9e9a94; --line:#3a3a3f;
+    --bg:#101013; --card:#1d1d21; --card2:#26262b; --red:#e53935; --red2:#b71c1c;
+    --text:#eae7e3; --mut:#a29d97; --line:#3a3a40;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
-  .wrap{max-width:860px;margin:0 auto;padding:0 14px 40px}
-  header{border-top:5px solid var(--red);background:var(--card);padding:22px 18px 16px;margin-bottom:18px}
-  h1{margin:0 0 4px;color:var(--red);text-transform:uppercase;letter-spacing:2px;font-size:24px}
-  .sub{color:var(--mut);font-size:13px}
-  h2{color:var(--red);text-transform:uppercase;letter-spacing:1px;font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--red)}
-  h3{color:#ff6f60;font-size:15px;margin:16px 0 6px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:0 14px 40px}
+
+  header{
+    margin:0 -14px 0;
+    padding:44px 20px 30px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(229,57,53,.28), transparent 55%),
+      radial-gradient(ellipse at 85% 30%, rgba(183,28,28,.35), transparent 60%),
+      linear-gradient(160deg,#1a1a1e 0%, #2a0e10 100%);
+    border-bottom:4px solid var(--red);
+  }
+  header h1{margin:0;color:#ff5f52;text-transform:uppercase;letter-spacing:3px;font-size:clamp(22px,5vw,34px);text-shadow:0 0 24px rgba(229,57,53,.45)}
+  header .sub{color:var(--mut);font-size:13px;margin-top:8px}
+  .badges{margin-top:14px}
+  .badge{display:inline-block;margin:3px;padding:4px 12px;border:1px solid var(--red2);border-radius:20px;font-size:12px;color:#ff8a80;background:rgba(183,28,28,.15);letter-spacing:1px}
+
+  .topnav{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+    margin:16px 0 6px;
+  }
+  .topnav a{
+    color:var(--text);text-decoration:none;font-size:12px;letter-spacing:.5px;
+    background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:5px 13px;
+    transition:.2s;
+  }
+  .topnav a:hover{border-color:var(--red);color:#ff8a80;background:#2a1a1c}
+
+  h2{
+    color:var(--red);text-transform:uppercase;letter-spacing:1px;font-size:19px;
+    margin:34px 0 12px;padding:12px 0 10px 14px;border-left:5px solid var(--red);
+    background:linear-gradient(90deg, rgba(229,57,53,.10), transparent 70%);
+    border-radius:0 8px 8px 0;
+  }
+  h3{color:#ff6f60;font-size:15px;margin:18px 0 6px}
   p{margin:8px 0}
-  .hl{color:var(--red);font-weight:bold}
-  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
-  th{background:var(--red2);color:#fff;text-align:left;padding:7px 9px;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
-  td{border-top:1px solid var(--line);padding:7px 9px;vertical-align:top}
-  tr:nth-child(even) td{background:#1a1a1d}
-  details{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:10px 0;overflow:hidden}
-  details[open]{border-color:var(--red2)}
-  summary{cursor:pointer;padding:12px 14px;font-weight:bold;font-size:15px;color:var(--text);list-style:none;position:relative}
+  .hl{color:#ff5f52;font-weight:bold}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;border-radius:8px;overflow:hidden}
+  th{background:linear-gradient(90deg,var(--red2),#8e1414);color:#fff;text-align:left;padding:8px 11px;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px}
+  td{border-top:1px solid var(--line);padding:8px 11px;vertical-align:top}
+  tr:nth-child(even) td{background:#1a1a1e}
+  tr:hover td{background:#251316}
+
+  details{
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);
+    border-radius:8px;margin:12px 0;overflow:hidden;transition:border-color .25s;
+  }
+  details:hover{border-left-color:var(--red)}
+  details[open]{border-color:var(--red2);border-left:4px solid var(--red)}
+  summary{cursor:pointer;padding:13px 15px;font-weight:bold;font-size:15px;color:var(--text);list-style:none;position:relative;user-select:none}
   summary::-webkit-details-marker{display:none}
-  summary:before{content:"+";color:var(--red);font-weight:bold;margin-right:10px;font-size:17px}
+  summary:before{content:"+";color:var(--red);font-weight:bold;margin-right:10px;font-size:18px}
   details[open] summary:before{content:"\2212"}
-  details[open] summary{color:var(--red);border-bottom:1px solid var(--line)}
-  .body{padding:4px 16px 14px}
-  .warn{border-left:4px solid var(--red);background:#241417;padding:10px 12px;margin:10px 0;font-size:14px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
-  .cell{background:var(--card2);border-top:3px solid var(--red);border-radius:6px;padding:10px 12px}
-  .cell b{display:block;color:var(--red);font-size:17px;margin-bottom:2px}
+  details[open] summary{color:#ff5f52;border-bottom:1px solid var(--line)}
+  .body{padding:6px 16px 16px}
+
+  .warn{border-left:4px solid var(--red);background:linear-gradient(90deg,#2a1113,#1d1416);padding:11px 14px;margin:12px 0;font-size:14px;border-radius:0 8px 8px 0}
+  .tip{border-left:4px solid #7cb342;background:linear-gradient(90deg,#14200f,#161d14);padding:11px 14px;margin:12px 0;font-size:14px;border-radius:0 8px 8px 0}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .cell{background:var(--card2);border-top:3px solid var(--red);border-radius:8px;padding:12px 14px;transition:.2s}
+  .cell:hover{transform:translateY(-2px);background:#2c2c32}
+  .cell b{display:block;color:#ff5f52;font-size:17px;margin-bottom:3px}
   .cell span{font-size:12px;color:var(--mut)}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+  .ph{border:2px dashed var(--red2);border-radius:10px;min-height:150px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;background:#17171a;transition:.2s}
+  .ph:hover{border-color:var(--red);color:#c9c4be}
+
   a{color:#ff8a80}
   ul{margin:8px 0;padding-left:22px}
-  li{margin:4px 0}
-  footer{border-top:1px solid var(--line);margin-top:34px;padding:16px 4px;color:var(--mut);font-size:13px;text-align:center}
+  li{margin:5px 0}
+  .step{counter-reset:none}
+  ol.steps{counter-reset:st;list-style:none;padding-left:0}
+  ol.steps li{counter-increment:st;margin:9px 0;padding-left:38px;position:relative}
+  ol.steps li:before{
+    content:counter(st);position:absolute;left:0;top:1px;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--red2);color:#fff;font-size:13px;font-weight:bold;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .faq-item{margin:10px 0}
+  .faq-q{color:#ff5f52;font-weight:bold;margin-bottom:4px}
+
+  footer{
+    border-top:1px solid var(--line);margin-top:40px;padding:22px 4px;color:var(--mut);font-size:13px;text-align:center;
+    background:linear-gradient(180deg,transparent,rgba(229,57,53,.06));
+  }
   footer .tt{margin-top:8px}
   footer a{color:var(--red);font-weight:bold;text-decoration:none;border-bottom:1px dashed var(--red)}
+
+  #toTop{
+    position:fixed;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;
+    background:var(--red2);color:#fff;border:none;font-size:18px;cursor:pointer;
+    opacity:0;pointer-events:none;transition:.25s;box-shadow:0 4px 14px rgba(0,0,0,.5);
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{background:var(--red)}
+
+  @media(max-width:560px){
+    header{padding:32px 14px 22px}
+    summary{font-size:14px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header>
+<header id="top">
   <h1>Progasi Super Max 300 Pro</h1>
   <div class="sub">База знаний владельца &middot; модель 2026 &middot; обновляется по мере эксплуатации</div>
+  <div class="badges">
+    <span class="badge">Эндуро</span>
+    <span class="badge">Рестайлинг 2026</span>
+    <span class="badge">Без ПТС</span>
+    <span class="badge">Zongshen PR300</span>
+  </div>
 </header>
 
-<h2>О мотоцикле</h2>
+<nav class="topnav">
+  <a href="#about">О мотоцикле</a>
+  <a href="#buy">Покупка</a>
+  <a href="#law">Закон</a>
+  <a href="#tips">Уход и ТО</a>
+  <a href="#tuning">Тюнинг</a>
+  <a href="#gear">Экипировка</a>
+  <a href="#faq">Вопросы</a>
+  <a href="#gal">Галерея</a>
+</nav>
+
+<h2 id="about">О мотоцикле</h2>
 <p><span class="hl">Progasi Super Max 300 Pro 2026</span> — рестайлинговый эндуро <span class="hl">без ПТС</span> (спортинвентарь: регистрация и права не нужны, но и на дороги общего пользования выезжать нельзя). Мотоцикл получил полностью новый дизайн и пластик, при этом технически остался верен проверенной базе — двигатель <span class="hl">Zongshen PR300</span> объёмом <span class="hl">271 см&sup3;</span> с воздушным охлаждением и балансировочным валом (<span class="hl">27 л.с.</span> при 8000 об/мин), карбюратор <span class="hl">NIBBI PE30</span>, 5-ступенчатая коробка с электростартером и кикстартером, хромомолибденовая рама, настраиваемая подвеска <span class="hl">MNT</span> и колёса <span class="hl">21/18</span> со встречаемыми в зимнем комплекте шинами STAREZZI.</p>
 <p>При сухом весе <span class="hl">112 кг</span> и баке <span class="hl">5,5 л</span> мотоцикл развивает до <span class="hl">130 км/ч</span> и стоит в среднем около <span class="hl">160&nbsp;000&nbsp;рублей</span>.</p>
 
@@ -71,6 +162,39 @@
   </div>
 </div>
 </details>
+
+<details>
+<summary>Покупка: что проверить при осмотре</summary>
+<div class="body">
+  <p>Новый или с рук — осмотр по одному сценарию:</p>
+  <ol class="steps">
+    <li>Осмотр упаковки и рамы: вмятины, следы падений, сварные швы ровные, номер рамы читается.</li>
+    <li>Проверка болтов: траверса, руль, оси колёс — затянуты и стоят на фиксаторе резьбы.</li>
+    <li>Цепь: натяжение 40&ndash;55 мм, звенья без ржавчины и перекосов.</li>
+    <li>Спицы: прогнать пальцами по всему кругу — слабые спицы «пружинят».</li>
+    <li>Электрика: приборка включается, свет и стоп-сигнал работают, кнопки не «залипают».</li>
+    <li>Двигатель: заводится с электростартера за пару секунд, холостые ровные, нет металлического стука.</li>
+    <li>Карб: сливные трубочки целы, следов бензина под карбом нет (не переливает).</li>
+    <li>Подвеска: при нажатии на руль ход плавный, без стуков и «провалов».</li>
+  </ol>
+  <div class="tip">Если мотоцикл уже обкатан у прежнего владельца — обязательно спроси про первую замену масла и проверку клапанов. Это главные вехи, которые у новичков часто пропускаются.</div>
+</div>
+</details>
+
+<details>
+<summary>Права и закон: что значит «без ПТС»</summary>
+<div class="body">
+  <p>Мотоцикл без ПТС юридически — <span class="hl">спортинвентарь</span>, как велосипед или квадроцикл для спорта. Что это даёт и что запрещает:</p>
+  <ul>
+    <li><b>Не нужны:</b> регистрация в ГИБДД, номерной знак, водительское удостоверение категории «А» (права не обязательны для такого транспорта — но только на закрытых территориях).</li>
+    <li><b>Где можно:</b> мотокроссовые трассы, специальные площадки, лесные дороги и закрытые территории — с согласия владельца земли.</li>
+    <li><b>Где нельзя:</b> дороги общего пользования, тротуары, парковки ТЦ и другие общественные зоны — там выезд приравнивается к управлению незарегистрированным транспортом.</li>
+  </ul>
+  <div class="warn">Выезд на дорогу общего пользования — штраф, а мотоцикл без ПТС могут забрать на штрафстоянку. Ездить — только по пересечёнке и трассам для эндуро.</div>
+</div>
+</details>
+
+<h2 id="buy">Двигатель и топливо</h2>
 
 <details>
 <summary>Свеча зажигания</summary>
@@ -107,6 +231,38 @@
   </ul>
 </div>
 </details>
+
+<details>
+<summary>Какой бензин лить</summary>
+<div class="body">
+  <p>Двигатель с воздушным охлаждением и степенью сжатия, рассчитанной на <span class="hl">АИ-92</span> — это базовое топливо для PR300. Что важно знать:</p>
+  <ul>
+    <li><b>АИ-92 на проверенной заправке</b> — штатный вариант, ничего менять не нужно.</li>
+    <li><b>АИ-95</b> — можно, но только на брендовых заправках; в 95-м чаще встречаются присадки, которые карбюраторному двигателю на пользу не идут.</li>
+    <li><b>АИ-98 и «спортивные» бензины</b> — лишние траты: двигатель не станет мощнее, а бедная смесь перегреет поршневую.</li>
+    <li><b>Заправки с непонятным топливом</b> — избегать: для карба одна «плохая» заправка означает чистку жиклёров и свечу под замену.</li>
+  </ul>
+  <div class="tip">Если мотоцикл будет стоять дольше двух недель — лучше слить топливо из карба. Так безопаснее для жиклёров, чем «доедать» старый бензин весной.</div>
+</div>
+</details>
+
+<details>
+<summary>Запуск: холодный и горячий</summary>
+<div class="body">
+  <p><b>Холодный запуск</b> (утро, пауза больше часа):</p>
+  <ol class="steps">
+    <li>Открыть кран топлива, убедиться, что топливо идёт в карб (нет воздуха в трубках).</li>
+    <li>Подсос (enricher) — вытащить, если на улице ниже +15&deg;C.</li>
+    <li>Без газа — нажать электростартер. Не более 3&ndash;5 секунд за попытку, пауза 5&ndash;10 секунд.</li>
+    <li>Когда завёлся — дать поработать 1&ndash;2 минуты на подсосе, затем убрать подсос и прогреть до рабочих оборотов.</li>
+    <li>Если не заводится 3 попытки — закрыть подсос, нажать полный газ, попробовать снова.</li>
+  </ol>
+  <p><b>Горячий запуск</b>: подсос не нужен, кикстартер или электростартер без газа — заведётся за секунду.</p>
+  <div class="warn">Если мотоцикл заводится, но глохнет сразу после сброса подсоса — почти всегда дело в жиклёрах или уровне топлива в карбе. Чистка решает в 90% случаев.</div>
+</div>
+</details>
+
+<h2 id="tips">Уход и техобслуживание</h2>
 
 <details>
 <summary>Цепь и привод</summary>
@@ -272,8 +428,10 @@
 </div>
 </details>
 
+<h2 id="tuning">Тюнинг и доработки</h2>
+
 <details>
-<summary>Тюнинг и доработки</summary>
+<summary>Проверенные доработки</summary>
 <div class="body">
   <ul>
     <li><b>Усиленная цепь CZ</b> — вместо заводской Choho, первой заменой.</li>
@@ -285,6 +443,18 @@
     <li><b>Бак 7&ndash;10 л</b> — для дальних выездов вместо штатного 5,5 л.</li>
   </ul>
   <div class="warn">Прямоток без перенастройки карбюратора убивает поршневую — бедная смесь = перегрев. Сначала настройка, потом труба.</div>
+</div>
+</details>
+
+<details>
+<summary>Чёрная графика вместо стоковой</summary>
+<div class="body">
+  <p>Стоковая графика рестайлинга — цветная и яркая. Многие владельцы переклеивают её на <span class="hl">чёрный мат</span> — выглядит строже и царапины не так бросаются в глаза.</p>
+  <ul>
+    <li>Готовые наборы ищутся по запросам вида «графика Super Max 300 Pro чёрная» на маркетплейсах (Wildberries, Ozon) и в магазинах мотоэкипировки.</li>
+    <li>Перед поклейкой: обезжирить пластик, желательно при +20&deg;C в гараже — так плёнка ложится без пузырей.</li>
+    <li>Клеить от центра к краям, выгонять воздух шпателем или картой.</li>
+  </ul>
 </div>
 </details>
 
@@ -303,49 +473,49 @@
 </div>
 </details>
 
+<h2 id="gear">Экипировка</h2>
 <details>
-<summary>Полезные ссылки</summary>
+<summary>Минимальный набор эндуро-райдера</summary>
 <div class="body">
   <ul>
-    <li><a href="https://progasi.ru/documents/user-manual-super-max-250-super-max-250-rr-super-max-250-sm-super-max-300-super-max-300-ng-super-max-300-pro-super-max-300-pro-ng.pdf">Официальное руководство Super Max 300 / 300 Pro (PDF)</a></li>
-    <li><a href="https://www.major-progasi.ru">Официальный сайт дилера</a></li>
-    <li><a href="https://progasi.ru/about.html">О бренде Progasi (Испания)</a></li>
+    <li><b>Шлем эндуро</b> — с козырьком и вентиляцией. Обязательно с сертификацией (ECE).</li>
+    <li><b>Очки или маска</b> — ветка в лицо на скорости выбивает любые обычные очки мгновенно.</li>
+    <li><b>Мотоботы</b> — обычные кроссовки не держат голеностоп при падении.</li>
+    <li><b>Наколенники и налокотники</b> — на эндуро падают все, вопрос только в скорости.</li>
+    <li><b>Перчатки</b> — с защитой костяшек; в лесу без них руки обдираются о ветки.</li>
+    <li><b>Черепаха (защита спины)</b> — на каменистых трассах обязательна.</li>
+    <li><b>Мотожилет или защита груди</b> — опционально, но для агрессивной езды стоит взять.</li>
   </ul>
 </div>
 </details>
 
-<details>
-<summary>Планы работ</summary>
-<div class="body">
-  <table>
-    <tr><th>Задача</th><th>Статус</th></tr>
-    <tr><td>Усиленная цепь CZ</td><td>—</td></tr>
-    <tr><td>Руль OTOM</td><td>—</td></tr>
-    <tr><td>Защита картера в круг</td><td>—</td></tr>
-    <tr><td>Счётчик моточасов</td><td>—</td></tr>
-    <tr><td>Длинные болты траверсы</td><td>—</td></tr>
-  </table>
-</div>
-</details>
+<h2 id="faq">Частые вопросы</h2>
+<div class="faq-item"><div class="faq-q">Нужны ли права?</div><p>На закрытых территориях и в лесу — нет, мотоцикл без ПТС не требует удостоверения. Но выезд на дорогу общего пользования без прав и регистрации — уже нарушение, как и на любом незарегистрированном транспорте.</p></div>
+<div class="faq-item"><div class="faq-q">Можно ли легализовать и получить ПТС?</div><p>Технически — через процедуру конструирования транспорта (ЭПСТС): испытания, сертификат, регистрация. Процесс дорогой и долгий; большинство владельцев оставляют мотоцикл как спортинвентарь.</p></div>
+<div class="faq-item"><div class="faq-q">Чем Pro отличается от обычной версии?</div><p>У Pro — улучшенная подвеска MNT с регулировками, изменённый пластик и обвес рестайлинга, карбюратор NIBBI вместо базового. В остальном платформа та же: двигатель Zongshen PR300 и рама общие.</p></div>
+<div class="faq-item"><div class="faq-q">Подойдёт ли новичку?</div><p>Скорее да: 27 л.с. при 112 кг — умеренно для эндуро. Но при неумении обращаться с газом и сцеплением на бездорожье даже такой байк может утомить. Начинать стоит на простых трассах, а не сразу в камни.</p></div>
 
-<details>
-<summary>Мои замеры</summary>
-<div class="body">
-  <table>
-    <tr><th>Дата</th><th>Что измерял</th><th>Значение</th><th>Комментарий</th></tr>
-    <tr><td>—</td><td>Счётчик моточасов</td><td>—</td><td>—</td></tr>
-    <tr><td>—</td><td>SAG статический (L2&minus;L1)</td><td>—</td><td>—</td></tr>
-    <tr><td>—</td><td>SAG динамический (L3&minus;L1)</td><td>—</td><td>—</td></tr>
-    <tr><td>—</td><td>Давление перед</td><td>—</td><td>—</td></tr>
-    <tr><td>—</td><td>Давление зад</td><td>—</td><td>—</td></tr>
-  </table>
+<h2 id="gal">Галерея</h2>
+<div class="gallery">
+  <div class="ph">Фото мотоцикла &mdash; добавить</div>
+  <div class="ph">Фото после поклейки графики &mdash; добавить</div>
+  <div class="ph">Фото в лесу / на трассе &mdash; добавить</div>
 </div>
-</details>
 
 <footer>
   <div>это сервер @метор 60 на проге</div>
   <div class="tt">TikTok: <a href="https://tiktok.com/@syx1n2" target="_blank">@syx1n2</a></div>
 </footer>
+
+<button id="toTop" title="Наверх">&uarr;</button>
+
+<script>
+  const btn = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 400);
+  });
+  btn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+</script>
 
 </div>
 </body>
